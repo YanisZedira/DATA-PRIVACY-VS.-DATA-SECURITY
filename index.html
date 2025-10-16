@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Data Privacy vs Data Security — Cours + Flashcards</title>
+<meta name="description" content="Fiche de révision complète (Data Protection & Cybersecurity) + Flashcards interactives : flip 3D, progression, TTS, impression PDF." />
+<style>
+  /* ===============================
+     Design System
+     =============================== */
+  :root{
+    --bg:#0b1020;             /* dark by default (meilleur contraste) */
+    --surface:#0f172a;
+    --panel:#111b33;
+    --text:#e6eaf2;
+    --muted:#a3adc2;
+    --link:#7aa2ff;
+    --accent:#38bdf8;         /* sky-400 */
+    --accent-2:#2dd4bf;       /* teal-400 */
+    --warn:#fbbf24;           /* amber-400 */
+    --ok:#34d399;             /* green-400 */
+    --danger:#fb7185;         /* rose-400 */
+    --chip:#17233e;
+    --border:#1d2a44;
+    --shadow: 0 10px 28px rgba(0,0,0,.35);
+    --radius:16px; --r-sm:12px;
+  }
+  [data-theme="light"]{
+    --bg:#f7fafc;
+    --surface:#ffffff;
+    --panel:#ffffff;
+    --text:#0f172a;
+    --muted:#475569;
+    --link:#2563eb;
+    --accent:#0ea5e9;
+    --accent-2:#14b8a6;
+    --warn:#f59e0b;
+    --ok:#22c55e;
+    --danger:#f43f5e;
+    --chip:#e2e8f0;
+    --border:#e5e7eb;
+    --shadow: 0 10px 28px rgba(15, 23, 42, .08);
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0; background:var(--bg); color:var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;}
+  a{color:var(--link); text-decoration:none}
+  .container{max-width:1180px; margin:28px auto 100px; padding:0 18px}
+
+  header.hero{
+    background:linear-gradient(140deg, rgba(122,162,255,.18), rgba(45,212,191,.08));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+  }
+  .hero h1{margin:0 0 6px; font-size: clamp(24px, 4vw, 36px)}
+  .hero .sub{margin:0; color:var(--muted)}
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .btn{
+    appearance:none; border:1px solid var(--border); background:var(--surface);
+    color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer;
+    font-weight:700; box-shadow:var(--shadow); transition:.18s transform, .18s box-shadow, .18s background;
+  }
+
+
+  /* Forcer l'affichage des retours à la ligne des flashcards */
+.fc-a, .fc-q {
+  white-space: pre-line;  /* interprète \n comme un saut de ligne */
+}
+
+
+
+
+  .btn:hover{transform: translateY(-1px)}
+  .btn.primary{background:var(--link); color:#fff; border-color:transparent}
+  .btn.success{background:var(--ok); color:#00140a; border-color:transparent}
+  .btn.warn{background:var(--warn); color:#1b1200; border-color:transparent}
+  .btn.ghost{background:transparent}
+
+  .grid{display:grid; grid-template-columns: 1fr; gap:22px; margin-top:22px}
+  @media (min-width: 1000px){ .grid{ grid-template-columns: 380px 1fr } }
+
+  /* ----- Flashcards panel ----- */
+  .fc-panel{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:16px; position:sticky; top:14px; align-self:start;
+  }
+  .fc-header{display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:10px}
+  .fc-title{margin:0; font-size:20px}
+  .meta{color:var(--muted); font-size:13px}
+  .progress{
+    height:10px; border-radius:999px; background:rgba(122,162,255,.18); overflow:hidden; border:1px solid var(--border)
+  }
+  .progress > i{display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); transition:.25s width}
+  .score{display:flex; gap:8px; align-items:center; margin:10px 0 6px}
+  .score .pill{background:var(--chip); color:var(--muted); border:1px solid var(--border);
+    border-radius:999px; padding:6px 10px; font-weight:700; font-size:12px}
+  .fc-controls{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px}
+  .toggle{display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:12px; border:1px solid var(--border); background:var(--surface)}
+  .toggle input{transform: scale(1.2)}
+  .fc-cardwrap{perspective:1100px}
+  .flashcard{
+    position:relative; width:100%; min-height:180px; border-radius:16px; border:1px solid var(--border);
+    transform-style:preserve-3d; transition: transform .6s; cursor:pointer;
+    background:linear-gradient(180deg, rgba(122,162,255,.07), rgba(45,212,191,.07));
+    box-shadow:var(--shadow);
+  }
+  .flashcard.is-flipped{ transform: rotateY(180deg) }
+  .face{
+    position:absolute; inset:0; padding:18px; backface-visibility:hidden; display:flex; flex-direction:column; justify-content:center; gap:10px;
+  }
+  .face.back{ transform: rotateY(180deg) }
+  .fc-q{font-weight:800; font-size: clamp(16px, 2.2vw, 22px)}
+  .fc-a{font-size: clamp(14px, 2vw, 18px); color:var(--text)}
+  .fc-hint{color:var(--muted); font-size:13px}
+  .fc-actions{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
+  .btn.icon{display:inline-flex; align-items:center; gap:8px}
+  .caps{font-variant: all-small-caps; letter-spacing:.4px}
+  .key{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background:var(--chip); border:1px solid var(--border);
+    border-radius:8px; padding:2px 6px; font-size:12px; color:var(--muted)}
+
+  /* ----- Fiche ----- */
+  .card{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px; box-shadow:var(--shadow); position:relative;
+  }
+  .card h2{margin-top:0; font-size: clamp(20px, 3vw, 28px)}
+  .card h3{color:var(--accent); margin-top: 1.5rem}
+  .copybar{position:absolute; top:12px; right:12px; display:flex; gap:8px}
+  .badge{display:inline-block; background:var(--chip); border:1px solid var(--border); color:var(--muted);
+    padding:6px 10px; border-radius:999px; font-weight:700; font-size:12px; margin:6px 6px 0 0}
+  .callout{border-left:6px solid var(--accent); background:linear-gradient(90deg, rgba(56,189,248,.14), transparent);
+    padding:12px 14px; border-radius: var(--r-sm); margin:12px 0}
+  .callout.ex{border-left-color:var(--accent-2); background:linear-gradient(90deg, rgba(45,212,191,.14), transparent)}
+  .callout.points{border-left-color:#a78bfa; background:linear-gradient(90deg, rgba(167,139,250,.14), transparent)}
+  .callout.danger{border-left-color:var(--danger); background:linear-gradient(90deg, rgba(251, 113, 133, 0.14), transparent)}
+  mark{background:linear-gradient(180deg, rgba(250,204,21,.36), rgba(250,204,21,.18)); border-radius:4px; padding:0 .2em}
+  ul{margin-top:6px}
+  .hr{height:1px; background:var(--border); margin:14px 0}
+  .toc{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .toc a{padding:8px 10px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--link); font-weight:700}
+  .muted{color:var(--muted)}
+  .hidden{display:none !important}
+  
+  /* Réponses cachées */
+  .answer-container { margin-top: 10px; }
+  .answer-toggle { background: var(--chip); border: 1px solid var(--border); color: var(--muted);
+    padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; margin-top: 8px; display: inline-block; }
+  .answer-content { display: none; margin-top: 10px; padding: 12px; background: rgba(56,189,248,.08); 
+    border-radius: 8px; border-left: 3px solid var(--accent); }
+  .answer-content.show { display: block; }
+
+  /* Print */
+  @media print{
+    .fc-panel, .toolbar, .copybar, .toc, .answer-toggle{display:none !important}
+    .grid{grid-template-columns: 1fr}
+    body{background:#fff; color:#000}
+    .card{break-inside: avoid; border-color:#ddd; box-shadow:none}
+    .answer-content { display: block !important; }
+  }
+</style>
+</head>
+<body data-theme="dark">
+<div class="container">
+  <header class="hero">
+    <h1>🔐 DATA PRIVACY VS DATA SECURITY</h1>
+    <p class="sub">🧩 THEME: DATA PROTECTION & CYBERSECURITY | Level B2-C1 — Fiche complète + Flashcards interactives</p>
+    <div class="toolbar">
+      <button class="btn" id="toggleTheme">🌗 Mode clair/sombre</button>
+      <button class="btn warn" id="btnPrint">🖨️ Imprimer / PDF</button>
+      <button class="btn ghost" id="btnScrollFC">🃏 Aller aux flashcards</button>
+    </div>
+  </header>
+
+  <div class="grid" id="grid">
+    <!-- ============ FLASHCARDS ============ -->
+    <aside class="fc-panel" id="flashcards">
+      <div class="fc-header">
+        <h2 class="fc-title">Flashcards <span class="caps" style="color:var(--muted)">Data Protection</span></h2>
+        <span class="meta">Raccourcis : <span class="key">Espace</span> retourner • <span class="key">→</span> suivant</span>
+      </div>
+
+      <div class="score">
+        <span class="pill">Carte : <b id="index">1</b>/<b id="total">-</b></span>
+      </div>
+      <div class="progress" aria-label="Progression"><i id="bar"></i></div>
+
+      <div class="fc-controls" role="group" aria-label="Actions flashcards">
+        <button class="btn icon" id="btnPrev">⬅️ Préc.</button>
+        <button class="btn icon" id="btnFlip">🔁 Retourner</button>
+        <button class="btn icon" id="btnNext">➡️ Suiv.</button>
+        <button class="btn icon" id="btnShuffle">🎲 Shuffle</button>
+        <button class="btn icon" id="btnSpeak">🔊 Lire</button>
+      </div>
+
+      <div class="fc-cardwrap">
+        <div class="flashcard" id="card" aria-live="polite">
+          <div class="face front">
+            <div class="fc-q" id="q">…</div>
+            <div class="fc-hint muted">Clique / <span class="key">Espace</span> pour retourner</div>
+          </div>
+          <div class="face back">
+            <div class="fc-a" id="a">…</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ FICHE DE COURS ============ -->
+    <main>
+      <!-- Sommaire rapide -->
+      <div class="card">
+        <h2>Sommaire rapide</h2>
+        <div class="toc">
+          <a href="#vocabulary">Vocabulary</a>
+          <a href="#central">Central Idea</a>
+          <a href="#concepts">Key Concepts</a>
+          <a href="#video">Video Comprehension</a>
+          <a href="#quiz">Multiple Choice</a>
+          <a href="#collocations">Collocations</a>
+          <a href="#wordforms">Word Forms</a>
+          <a href="#grammar">Grammar</a>
+          <a href="#summary">Summary</a>
+          <a href="#discussion">Discussion</a>
+        </div>
+      </div>
+
+      <section class="card" id="vocabulary">
+        <div class="copybar"><button class="btn ghost" data-copy="#vocabulary">📋 Copier</button></div>
+        <h2>🔹 Vocabulary & Definitions</h2>
+        
+        <div class="callout points">
+          <table style="width:100%; border-collapse: collapse;">
+            <thead>
+              <tr>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">English term</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Definition (EN)</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Traduction française</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px"><strong>Umbrella</strong></td><td style="padding:8px">A structure or organization that covers or includes many parts.</td><td style="padding:8px">Parapluie / organisation globale — une structure qui regroupe plusieurs éléments.</td></tr>
+              <tr><td style="padding:8px"><strong>Unauthorized</strong></td><td style="padding:8px">Without official permission.</td><td style="padding:8px">Non autorisé — sans autorisation officielle.</td></tr>
+              <tr><td style="padding:8px"><strong>Back up</strong></td><td style="padding:8px">To make a copy of data to protect against loss.</td><td style="padding:8px">Sauvegarder — créer une copie de données pour éviter leur perte.</td></tr>
+              <tr><td style="padding:8px"><strong>Consent</strong></td><td style="padding:8px">Permission to do something.</td><td style="padding:8px">Consentement — autorisation de faire quelque chose.</td></tr>
+              <tr><td style="padding:8px"><strong>Retention</strong></td><td style="padding:8px">The act of keeping something instead of losing it.</td><td style="padding:8px">Rétention — action de conserver quelque chose.</td></tr>
+              <tr><td style="padding:8px"><strong>Transparent</strong></td><td style="padding:8px">Easy to understand; open.</td><td style="padding:8px">Transparent — clair, ouvert, compréhensible.</td></tr>
+              <tr><td style="padding:8px"><strong>Data sovereignty</strong></td><td style="padding:8px">The right of a country or individual to control its own data.</td><td style="padding:8px">Souveraineté des données — droit de contrôler et stocker ses propres données.</td></tr>
+              <tr><td style="padding:8px"><strong>Legislation</strong></td><td style="padding:8px">A law or set of laws passed by a government.</td><td style="padding:8px">Législation — ensemble de lois adoptées par un parlement.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="central">
+        <div class="copybar"><button class="btn ghost" data-copy="#central">📋 Copier</button></div>
+        <h2>🔹 Central Idea</h2>
+        
+        <div class="callout">
+          <p><strong>EN:</strong> This lesson explains the difference between *data privacy* and *data security*. Data privacy focuses on who is allowed to access data and how it is used, while data security focuses on protecting data from unauthorized access or theft. Governments must balance both to ensure that citizens' information is safe and handled ethically.</p>
+          <p class="muted"><strong>FR:</strong> Cette leçon explique la différence entre *la confidentialité des données* et *la sécurité des données*. La confidentialité concerne *qui* peut accéder aux données et comment elles sont utilisées, tandis que la sécurité concerne leur *protection* contre le vol ou l'accès non autorisé. Les gouvernements doivent équilibrer ces deux aspects pour garantir la sécurité et l'éthique du traitement des informations.</p>
+        </div>
+      </section>
+
+      <section class="card" id="concepts">
+        <div class="copybar"><button class="btn ghost" data-copy="#concepts">📋 Copier</button></div>
+        <h2>🔹 Key Concepts</h2>
+        
+        <div class="callout ex">
+          <table style="width:100%; border-collapse: collapse;">
+            <thead>
+              <tr>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Concept</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Explanation (EN)</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Traduction (FR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px"><strong>Data privacy</strong></td><td style="padding:8px">Deals with policies about how data is collected, used, and shared.</td><td style="padding:8px">Traite des politiques de collecte, d'utilisation et de partage des données.</td></tr>
+              <tr><td style="padding:8px"><strong>Data security</strong></td><td style="padding:8px">Protects data from breaches, leaks, or theft.</td><td style="padding:8px">Protège les données contre les fuites, les vols ou les piratages.</td></tr>
+              <tr><td style="padding:8px"><strong>Consent</strong></td><td style="padding:8px">Individuals must give permission before their data is used.</td><td style="padding:8px">Les individus doivent donner leur accord avant que leurs données soient utilisées.</td></tr>
+              <tr><td style="padding:8px"><strong>Transparency</strong></td><td style="padding:8px">Governments and companies must be clear about how they use data.</td><td style="padding:8px">Les gouvernements et entreprises doivent être clairs sur leur utilisation des données.</td></tr>
+              <tr><td style="padding:8px"><strong>Data sovereignty</strong></td><td style="padding:8px">Data should remain within its country of origin.</td><td style="padding:8px">Les données doivent rester dans leur pays d'origine.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="video">
+        <div class="copybar"><button class="btn ghost" data-copy="#video">📋 Copier</button></div>
+        <h2>🔹 Video Comprehension — Key Ideas</h2>
+        
+        <div class="callout">
+          <p><strong>1️⃣ What is the difference between data security and data privacy?</strong><br>
+          EN: Data security protects data from hackers, while data privacy defines who can access it and how it is used.<br>
+          FR: La sécurité protège contre le piratage, la confidentialité définit qui y accède et à quelles fins.</p>
+
+          <p><strong>2️⃣ Why does the government need your data?</strong><br>
+          EN: To manage its relationship with citizens — taxes, healthcare, and public services.<br>
+          FR: Pour gérer la relation avec les citoyens — impôts, santé, services publics.</p>
+
+          <p><strong>3️⃣ What does privacy legislation ensure?</strong><br>
+          EN: That personal information is collected and used lawfully.<br>
+          FR: Que les informations personnelles soient collectées et utilisées légalement.</p>
+
+          <p><strong>4️⃣ How does the cloud affect privacy and security?</strong><br>
+          EN: It increases access convenience but also risks leaks if servers are not secure.<br>
+          FR: Il facilite l'accès mais augmente les risques de fuite si les serveurs ne sont pas sécurisés.</p>
+
+          <p><strong>5️⃣ What are lawmakers in Canada doing?</strong><br>
+          EN: They are creating new privacy laws to protect citizens' digital rights.<br>
+          FR: Ils créent de nouvelles lois pour protéger les droits numériques des citoyens.</p>
+        </div>
+      </section>
+
+      <section class="card" id="quiz">
+        <div class="copybar"><button class="btn ghost" data-copy="#quiz">📋 Copier</button></div>
+        <h2>🔹 Multiple Choice</h2>
+        
+        <div class="callout points">
+          <table style="width:100%; border-collapse: collapse;">
+            <thead>
+              <tr>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Question</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Correct Answer</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Traduction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px">1. People expect __________ from the government.</td><td style="padding:8px">b) privacy</td><td style="padding:8px">Les citoyens attendent de la confidentialité de la part du gouvernement.</td></tr>
+              <tr><td style="padding:8px">2. The government needs your data to manage __________.</td><td style="padding:8px">a) the relationship</td><td style="padding:8px">Le gouvernement a besoin de vos données pour gérer sa relation avec vous.</td></tr>
+              <tr><td style="padding:8px">3. The government should always be __________ about your data.</td><td style="padding:8px">c) transparent</td><td style="padding:8px">Le gouvernement doit être transparent sur l'usage de vos données.</td></tr>
+              <tr><td style="padding:8px">4. Example of shared service environment:</td><td style="padding:8px">b) cloud</td><td style="padding:8px">Exemple d'environnement partagé : le cloud.</td></tr>
+              <tr><td style="padding:8px">5. Data __________ means it must stay in the country of origin.</td><td style="padding:8px">a) sovereignty</td><td style="padding:8px">La souveraineté des données signifie qu'elles doivent rester dans le pays d'origine.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="collocations">
+        <div class="copybar"><button class="btn ghost" data-copy="#collocations">📋 Copier</button></div>
+        <h2>🔹 Collocations</h2>
+        
+        <h3>Adjective + Noun</h3>
+        <div class="callout">
+          <table style="width:100%; border-collapse: collapse;">
+            <thead>
+              <tr>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Phrase</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Meaning (EN)</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Traduction (FR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px"><strong>Canadian citizens</strong></td><td style="padding:8px">People in Canada concerned about their data.</td><td style="padding:8px">Citoyens canadiens préoccupés par leurs données.</td></tr>
+              <tr><td style="padding:8px"><strong>Unauthorized access</strong></td><td style="padding:8px">Entry without permission.</td><td style="padding:8px">Accès non autorisé.</td></tr>
+              <tr><td style="padding:8px"><strong>Federal government</strong></td><td style="padding:8px">National level of government.</td><td style="padding:8px">Gouvernement fédéral.</td></tr>
+              <tr><td style="padding:8px"><strong>National security</strong></td><td style="padding:8px">Protection of a country's interests and citizens.</td><td style="padding:8px">Sécurité nationale.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Verb + Noun</h3>
+        <div class="callout ex">
+          <table style="width:100%; border-collapse: collapse;">
+            <thead>
+              <tr>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Sentence</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Verb (EN)</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Traduction (FR)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px">The government wants <strong>to manage</strong> the relationship.</td><td style="padding:8px">manage</td><td style="padding:8px">Gérer la relation.</td></tr>
+              <tr><td style="padding:8px">When you <strong>collect</strong> user information, be careful.</td><td style="padding:8px">collect</td><td style="padding:8px">Collecter les informations.</td></tr>
+              <tr><td style="padding:8px"><strong>Having</strong> control of data increases trust.</td><td style="padding:8px">have</td><td style="padding:8px">Avoir le contrôle.</td></tr>
+              <tr><td style="padding:8px"><strong>Sharing</strong> data must be limited.</td><td style="padding:8px">share</td><td style="padding:8px">Partager des données doit être limité.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="wordforms">
+        <div class="copybar"><button class="btn ghost" data-copy="#wordforms">📋 Copier</button></div>
+        <h2>🔹 Word Forms</h2>
+        
+        <div class="callout points">
+          <table style="width:100%; border-collapse: collapse;">
+            <thead>
+              <tr>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Word</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Definition</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Derived Form</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">Traduction</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px"><strong>Absolute</strong></td><td style="padding:8px">Total and complete.</td><td style="padding:8px">Absolutely</td><td style="padding:8px">Total / absolu.</td></tr>
+              <tr><td style="padding:8px"><strong>Provide</strong></td><td style="padding:8px">To supply or give.</td><td style="padding:8px">Provider / Provision</td><td style="padding:8px">Fournir.</td></tr>
+              <tr><td style="padding:8px"><strong>Sovereign</strong></td><td style="padding:8px">Having authority or control.</td><td style="padding:8px">Sovereignty</td><td style="padding:8px">Souverain / souveraineté.</td></tr>
+              <tr><td style="padding:8px"><strong>Hope</strong></td><td style="padding:8px">Expectation of something good.</td><td style="padding:8px">Hopeful</td><td style="padding:8px">Espoir.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="grammar">
+        <div class="copybar"><button class="btn ghost" data-copy="#grammar">📋 Copier</button></div>
+        <h2>🔹 Key Grammar Point</h2>
+        
+        <div class="callout">
+          <p><strong>Passive voice structure:</strong><br>
+          → [Subject] + [form of <em>to be</em>] + [past participle]</p>
+          
+          <p><strong>Examples:</strong></p>
+          <ul>
+            <li>Active: <em>Hackers stole the data.</em></li>
+            <li>Passive: <em>The data was stolen by hackers.</em></li>
+            <li class="muted">FR: <em>Les pirates ont volé les données → Les données ont été volées par des pirates.</em></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card" id="summary">
+        <div class="copybar"><button class="btn ghost" data-copy="#summary">📋 Copier</button></div>
+        <h2>🔹 Summary</h2>
+        
+        <div class="callout">
+          <p><strong>EN:</strong> Data privacy and data security are different but equally essential. Privacy defines who can use your data, while security ensures no one can steal it. Governments and companies must build trust by being transparent, limiting access, and protecting citizens' rights.</p>
+          <p class="muted"><strong>FR:</strong> La confidentialité et la sécurité des données sont différentes mais complémentaires. La confidentialité détermine qui peut utiliser vos données, tandis que la sécurité empêche qu'elles soient volées. Les gouvernements et entreprises doivent instaurer la confiance par la transparence et la protection des droits numériques.</p>
+        </div>
+      </section>
+
+      <section class="card" id="discussion">
+        <div class="copybar"><button class="btn ghost" data-copy="#discussion">📋 Copier</button></div>
+        <h2>🔹 Key Discussion Questions</h2>
+        
+        <div class="callout danger">
+          <ul>
+            <li><strong>Should governments collect citizens' data? Why or why not?</strong><br>➡️ <em>Les gouvernements devraient-ils collecter les données des citoyens ? Pourquoi / pourquoi pas ?</em></li>
+            <li><strong>What are the risks of cloud storage?</strong><br>➡️ <em>Quels sont les risques liés au stockage dans le cloud ?</em></li>
+            <li><strong>Is physical backup still necessary?</strong><br>➡️ <em>Une sauvegarde physique est-elle encore nécessaire aujourd'hui ?</em></li>
+            <li><strong>How can citizens protect their own privacy online?</strong><br>➡️ <em>Comment les citoyens peuvent-ils protéger leur vie privée en ligne ?</em></li>
+          </ul>
+        </div>
+        
+        <h3>Expressions for Oral & Written Use</h3>
+        <div class="callout">
+          <table style="width:100%; border-collapse: collapse;">
+            <thead>
+              <tr>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">English Expression</th>
+                <th style="text-align:left; padding:8px; border-bottom:1px solid var(--border)">French Equivalent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td style="padding:8px">People have an expectation of privacy.</td><td style="padding:8px">Les gens s'attendent à la confidentialité.</td></tr>
+              <tr><td style="padding:8px">Governments must be transparent.</td><td style="padding:8px">Les gouvernements doivent être transparents.</td></tr>
+              <tr><td style="padding:8px">Data sovereignty ensures control over information.</td><td style="padding:8px">La souveraineté des données garantit le contrôle des informations.</td></tr>
+              <tr><td style="padding:8px">Cybersecurity is everyone's responsibility.</td><td style="padding:8px">La cybersécurité est la responsabilité de tous.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script>
+/* =============================
+   UTILITAIRES / UI
+   ============================= */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+$('#toggleTheme')?.addEventListener('click', ()=>{
+  const cur = document.body.getAttribute('data-theme');
+  document.body.setAttribute('data-theme', cur==='light' ? 'dark' : 'light');
+});
+$('#btnPrint')?.addEventListener('click', ()=> window.print());
+$('#btnScrollFC')?.addEventListener('click', ()=> $('#flashcards')?.scrollIntoView({behavior:'smooth', block:'start'}));
+
+$$('[data-copy]').forEach(btn=>{
+  btn.addEventListener('click', async ()=>{
+    const sel = btn.getAttribute('data-copy'); const el = document.querySelector(sel);
+    if(!el) return;
+    try{
+      await navigator.clipboard.writeText(el.innerText.trim());
+      btn.textContent='✅ Copié !'; setTimeout(()=>btn.textContent='📋 Copier',1200);
+    }catch(e){ btn.textContent='❌'; setTimeout(()=>btn.textContent='📋 Copier',1200); }
+  });
+});
+
+/* =============================
+   FLASHCARDS — Données
+   ============================= */
+const CARDS = [
+  {
+    q: "What does 'data privacy' mean?",
+    a: "It refers to controlling who can access and use personal data.\n\nFR: Cela signifie contrôler qui peut accéder et utiliser les données personnelles."
+  },
+  {
+    q: "What does 'data security' mean?",
+    a: "It means protecting data from unauthorized access, theft, or damage.\n\nFR: Cela signifie protéger les données contre l'accès non autorisé, le vol ou les dommages."
+  },
+  {
+    q: "What is the main difference between privacy and security?",
+    a: "Privacy is about permission; security is about protection.\n\nFR: La confidentialité concerne l'autorisation ; la sécurité concerne la protection."
+  },
+  {
+    q: "What does 'unauthorized' mean?",
+    a: "Without official permission or approval.\n\nFR: Sans autorisation officielle ou approbation."
+  },
+  {
+    q: "What does 'back up' mean?",
+    a: "To make a copy of data for protection against loss.\n\nFR: Faire une copie de données pour les protéger d'une perte."
+  },
+  {
+    q: "What does 'consent' mean?",
+    a: "Permission for something to happen or be done.\n\nFR: Autorisation pour qu'une action ait lieu."
+  },
+  {
+    q: "What does 'retention' mean?",
+    a: "The act of keeping or storing data.\n\nFR: L'action de conserver ou de stocker des données."
+  },
+  {
+    q: "What does 'transparent' mean?",
+    a: "Open and easy to understand; not hidden.\n\nFR: Ouvert et facile à comprendre ; non dissimulé."
+  },
+  {
+    q: "What does 'data sovereignty' mean?",
+    a: "The idea that data should remain within its country of origin.\n\nFR: Le principe selon lequel les données doivent rester dans leur pays d'origine."
+  },
+  {
+    q: "What does 'legislation' mean?",
+    a: "A law or set of laws created by a government.\n\nFR: Une loi ou un ensemble de lois établies par un gouvernement."
+  },
+  {
+    q: "Why do people expect privacy from governments?",
+    a: "Because governments collect citizens' data and must use it responsibly.\n\nFR: Parce que les gouvernements collectent les données des citoyens et doivent les utiliser de manière responsable."
+  },
+  {
+    q: "Why does the government need your data?",
+    a: "To manage taxes, healthcare, and public services.\n\nFR: Pour gérer les impôts, la santé et les services publics."
+  },
+  {
+    q: "What does privacy legislation ensure?",
+    a: "That personal information is used lawfully and ethically.\n\nFR: Que les informations personnelles soient utilisées légalement et de manière éthique."
+  },
+  {
+    q: "What is 'cloud computing'?",
+    a: "Storing and processing data on remote servers accessible via the Internet.\n\nFR: Stockage et traitement de données sur des serveurs distants accessibles par Internet."
+  },
+  {
+    q: "Why can the cloud be risky for privacy?",
+    a: "Because data can be stolen if servers are not secure.\n\nFR: Parce que les données peuvent être volées si les serveurs ne sont pas sécurisés."
+  },
+  {
+    q: "What are lawmakers in Canada doing?",
+    a: "Creating new privacy laws to protect citizens' digital rights.\n\nFR: Ils créent de nouvelles lois sur la vie privée pour protéger les droits numériques des citoyens."
+  },
+  {
+    q: "What does 'unauthorized access' mean?",
+    a: "Accessing data without permission.\n\nFR: Accéder à des données sans autorisation."
+  },
+  {
+    q: "What does 'federal government' mean?",
+    a: "The national government of a country.\n\nFR: Le gouvernement national d'un pays."
+  },
+  {
+    q: "What does 'national security' mean?",
+    a: "The protection of a nation's citizens and interests.\n\nFR: La protection des citoyens et des intérêts d'un pays."
+  },
+  {
+    q: "What does 'cybersecurity' mean?",
+    a: "The practice of protecting systems and networks from digital attacks.\n\nFR: La pratique consistant à protéger les systèmes et réseaux contre les attaques informatiques."
+  },
+  {
+    q: "What is an 'issue'?",
+    a: "A topic or problem that people discuss or debate.\n\nFR: Un sujet ou un problème dont on débat."
+  },
+  {
+    q: "What does 'to collect data' mean?",
+    a: "To gather information from users or systems.\n\nFR: Rassembler des informations provenant d'utilisateurs ou de systèmes."
+  },
+  {
+    q: "What does 'manage the relationship' mean?",
+    a: "To organize and maintain contact or cooperation.\n\nFR: Organiser et maintenir une relation ou une coopération."
+  },
+  {
+    q: "What does 'share data' mean?",
+    a: "To make data available to others.\n\nFR: Rendre les données disponibles à d'autres personnes."
+  },
+  {
+    q: "What does 'incorporate security' mean?",
+    a: "To include security measures in systems or software.\n\nFR: Intégrer des mesures de sécurité dans les systèmes ou logiciels."
+  },
+  {
+    q: "What does 'absolute' mean?",
+    a: "Total or complete.\n\nFR: Total ou complet."
+  },
+  {
+    q: "What does 'sovereign' mean?",
+    a: "Having full authority or control.\n\nFR: Ayant l'autorité ou le contrôle complet."
+  },
+  {
+    q: "What does 'provider' mean?",
+    a: "A person or company that supplies a service.\n\nFR: Une personne ou entreprise qui fournit un service."
+  },
+  {
+    q: "What does 'hopeful' mean?",
+    a: "Feeling or inspiring optimism.\n\nFR: Qui inspire ou ressent de l'espoir."
+  },
+  {
+    q: "What does 'token' mean?",
+    a: "A symbol or small representation of something larger.\n\nFR: Un symbole ou une petite représentation d'un concept plus grand."
+  },
+  {
+    q: "What is the goal of data protection laws?",
+    a: "To ensure ethical and secure use of personal information.\n\nFR: Garantir l'utilisation éthique et sécurisée des informations personnelles."
+  },
+  {
+    q: "What is 'data breach'?",
+    a: "An incident where private data is stolen or exposed.\n\nFR: Un incident où des données privées sont volées ou divulguées."
+  },
+  {
+    q: "Why is transparency important in data handling?",
+    a: "Because people must know how their data is used.\n\nFR: Parce que les gens doivent savoir comment leurs données sont utilisées."
+  },
+  {
+    q: "What is the passive voice used for?",
+    a: "To focus on the action rather than the person doing it.\n\nFR: Pour mettre l'accent sur l'action plutôt que sur celui qui la fait."
+  },
+  {
+    q: "Give an example of passive voice in context.",
+    a: "Active: Hackers stole the data. → Passive: The data was stolen by hackers.\n\nFR: Actif : Les pirates ont volé les données → Passif : Les données ont été volées par des pirates."
+  },
+  {
+    q: "Why is data sovereignty important?",
+    a: "It allows countries to control their citizens' data.\n\nFR: Elle permet aux pays de contrôler les données de leurs citoyens."
+  },
+  {
+    q: "What does 'digital rights' mean?",
+    a: "Rights that protect people's access to and control over their personal data.\n\nFR: Les droits qui protègent l'accès et le contrôle des données personnelles."
+  },
+  {
+    q: "What is a 'shared service environment'?",
+    a: "A system like the cloud where data is stored collectively.\n\nFR: Un système comme le cloud où les données sont stockées de manière collective."
+  },
+  {
+    q: "What is the main conclusion of the lesson?",
+    a: "Both data privacy and security are essential for trust in the digital world.\n\nFR: La confidentialité et la sécurité des données sont essentielles pour instaurer la confiance dans le monde numérique."
+  },
+  {
+    q: "How can individuals protect their privacy online?",
+    a: "By using strong passwords, being careful with sharing, and updating systems.\n\nFR: En utilisant des mots de passe forts, en limitant le partage et en mettant à jour leurs systèmes."
+  }
+];
+
+/* =============================
+   FLASHCARDS — État & Logique
+   ============================= */
+let state = {
+  order: CARDS.map((_,i)=>i),     // index des cartes
+  i: 0,                           // pointeur de carte courante
+  flipped: false                  // face/back
+};
+
+const els = {
+  q: $('#q'), a: $('#a'), card: $('#card'),
+  index: $('#index'), total: $('#total'), bar: $('#bar')
+};
+els.total.textContent = state.order.length.toString();
+
+function currentIndex(){
+  return state.order[state.i] ?? 0;
+}
+function currentCard(){
+  return CARDS[currentIndex()];
+}
+function renderCard(){
+  const c = currentCard();
+  els.q.textContent = c.q;
+  els.a.textContent = c.a;
+  els.index.textContent = (state.i+1).toString();
+  const progress = ((state.i) / state.order.length) * 100;
+  els.bar.style.width = Math.max(4, progress).toFixed(1) + '%';
+  // reset face
+  state.flipped = false;
+  els.card.classList.remove('is-flipped');
+}
+function nextCard(){
+  if(state.i < state.order.length - 1){ state.i++; }
+  else { // boucle
+    state.i = 0;
+  }
+  renderCard();
+}
+function prevCard(){
+  if(state.i > 0){ state.i--; } else { state.i = state.order.length-1; }
+  renderCard();
+}
+function flip(){ state.flipped = !state.flipped; els.card.classList.toggle('is-flipped'); }
+function shuffle(){
+  // Fisher–Yates
+  for(let i=state.order.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+  }
+  state.i = 0; renderCard();
+}
+function speak(text){
+  try{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+// Actions boutons
+$('#btnFlip')?.addEventListener('click', flip);
+$('#card')?.addEventListener('click', flip);
+$('#btnNext')?.addEventListener('click', nextCard);
+$('#btnPrev')?.addEventListener('click', prevCard);
+$('#btnShuffle')?.addEventListener('click', shuffle);
+$('#btnSpeak')?.addEventListener('click', ()=> speak(state.flipped ? els.a.textContent : els.q.textContent));
+
+// Raccourcis clavier
+window.addEventListener('keydown', (e)=>{
+  if(['INPUT','TEXTAREA'].includes((e.target||{}).tagName)) return;
+  if(e.code==='Space'){ e.preventDefault(); flip(); }
+  else if(e.key==='ArrowRight'){ nextCard(); }
+  else if(e.key==='ArrowLeft'){ prevCard(); }
+});
+
+// Init
+renderCard();
+</script>
+</body>
+</html>
